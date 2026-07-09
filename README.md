@@ -12,7 +12,7 @@ To get this project running on your machine, follow these steps:
 2. **Ensure you have Python installed** (this project requires Python 3.6+).
 3. **Open your terminal** and navigate to the project directory.
 
-### Running the application
+### Running The Application
 You can run the application directly from your terminal using the following command structure:
 
 `python main.py <command> [arguments]`
@@ -38,7 +38,7 @@ You can manage your tasks using the following commands:
 
 ## 4. Examples
 
-### Add and List tasks
+### Add And List Tasks
 ```bash
 python main.py add "Buy groceries"
 # Output: task added
@@ -68,10 +68,20 @@ If you encounter any issues, here are the most common solutions:
 - **Invalid ID:** If you try to update, delete, or change the status of a task using an ID that doesn't exist, the program will inform you that the task was not found.
 - **Argument errors:** Always ensure you provide the required arguments (e.g., provide both an ID and a description for the `update` command).
 
-## 6. Built with
+## 6. Built With
 This project was built using **pure Python**, relying only on the following built-in modules:
 
 - `sys`: Used for handling command-line arguments and managing system exits.
 - `json`: Used for data persistence and storing tasks in a local file.
 
 *No external dependencies or third-party libraries were required.*
+
+## 7. Technical Notes
+
+**Data Persistence Strategy**
+
+You may notice that the application opens, reads, and writes to the json file within every single function operation, rather than loading the data into memory once at startup and saving it at the end.
+This approach was chosen deliberately to prioritize **data safety**. By immediately writing changes to the disk after every command, the application prevents data loss in the event of an unexpected crash or system failure.
+
+
+
