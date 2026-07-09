@@ -110,7 +110,7 @@ def ceck_existance(des):
 
 try:
     with open("json_file.json","r"):
-        print("file opened correctly!")
+        pass
 except FileNotFoundError:
     with open("json_file.json","w") as f:
         json.dump([],f)
