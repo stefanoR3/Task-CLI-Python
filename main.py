@@ -16,7 +16,6 @@ def add_task(des):
     with open("json_file.json","w") as f:
         json.dump(tasks,f,indent=2)
     print("task added")
-    sys.exit(0)
 
 def delete_task(id):
     tasks = []
@@ -25,7 +24,7 @@ def delete_task(id):
         tasks = json.load(f)
     if len(tasks) < 1:
         print("the task doesn't exist!")
-        sys.exit(0)
+        return
     else:
         for task in tasks:
             if task["id"]==id:
@@ -85,19 +84,30 @@ def list_done():
     with open("json_file.json","r") as f:
         tasks = json.load(f)
     done = [task for task in tasks if task["status"]=="done"]
-    print(done)
+    if __name__ == "__main__":
+        print(done)
+    else:
+        return done
 
 def list_todo():
     with open("json_file.json","r") as f:
         tasks = json.load(f)
     todo = [task for task in tasks if task["status"]=="to do"]
-    print (todo)
+    if __name__ == "__main__":
+        print (todo)
+    else:
+        return todo
+    
     
 def list_in_progress():
     with open("json_file.json","r") as f:
         tasks = json.load(f)
     in_progress = [task for task in tasks if task["status"]=="in progress"]
-    print(in_progress)
+    if __name__ == "__main__":
+        print(in_progress)
+    else:
+        return in_progress
+    
     
 def ceck_existance(des):
     tasks = []
@@ -115,35 +125,35 @@ except FileNotFoundError:
     with open("json_file.json","w") as f:
         json.dump([],f)
 
-statemant = sys.argv[1]
-if(statemant=="list" and len(sys.argv)==2):
-    list_tasks()
-if len(sys.argv)>2:
-    argument = sys.argv[2]
-    match statemant:
-        case "add":
-            add_task(argument)
-        case "delete":
-            if not argument.isdigit():
-                print("please enter a correct id!")
-                sys.exit(0)
-            delete_task(argument)
-        case "update":
-            if len(sys.argv)>3:
-                update_task(argument, sys.argv[3])
-        case "mark_in_progress":
-            mark_in_progress(argument)
-        case "mark_done":
-            mark_done(argument)
-        case "list":
-            if sys.argv[2]=="done":
-                list_done()
-            elif sys.argv[2]=="todo":
-                list_todo()
-            elif sys.argv[2]=="in_progress":
-                list_in_progress()
-        case _:
-            print("please enter a valid function!")
-                
-sys.exit(0)
+if __name__ == "__main__":
+    statemant = sys.argv[1]
+    if(statemant=="list" and len(sys.argv)==2):
+        list_tasks()
+    if len(sys.argv)>2:
+        argument = sys.argv[2]
+        match statemant:
+            case "add":
+                add_task(argument)
+            case "delete":
+                if not argument.isdigit():
+                    print("please enter a correct id!")
+                    sys.exit(0)
+                delete_task(argument)
+            case "update":
+                if len(sys.argv)>3:
+                    update_task(argument, sys.argv[3])
+            case "mark_in_progress":
+                mark_in_progress(argument)
+            case "mark_done":
+                mark_done(argument)
+            case "list":
+                if sys.argv[2]=="done":
+                    list_done()
+                elif sys.argv[2]=="todo":
+                    list_todo()
+                elif sys.argv[2]=="in_progress":
+                    list_in_progress()
+            case _:
+                print("please enter a valid function!")
+    sys.exit(0)
 

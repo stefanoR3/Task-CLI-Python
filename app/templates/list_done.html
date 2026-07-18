@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Done list</h2><br>
+    {% for task in list %}
+        <div>
+            <p>
+                <b>id: </b>{{task.id}}<br>
+                <b>description: </b>{{task.description}}<br>
+                <b>status: </b>{{task.status}}<br>
+            </p>
+        </div>
+    {% endfor %}
+{% endblock %}
+

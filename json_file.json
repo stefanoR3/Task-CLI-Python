@@ -1,17 +1,27 @@
 [
   {
     "id": 0,
-    "description": "shrek",
+    "description": "fix the tv",
     "status": "done"
   },
   {
     "id": 1,
-    "description": "go",
+    "description": "go shopping",
     "status": "to do"
   },
   {
     "id": 2,
-    "description": "bruh",
+    "description": "finish the paperwork",
     "status": "in progress"
+  },
+  {
+    "id": 3,
+    "description": "call Fernando",
+    "status": "to do"
+  },
+  {
+    "id": 4,
+    "description": "go take Mallorie",
+    "status": "to do"
   }
 ]

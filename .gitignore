@@ -9,3 +9,6 @@ env/
 
 # Environment variables (secrets)
 .env
+
+#automatic created for bytecode translation
+__pycache__/

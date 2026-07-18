@@ -1,7 +1,0 @@
-break-> opreste o iteriatie (while, for etc.)
-return-> opreste o functie
-sys.exit() -> opreste intregul program
-
-remove-> sterge prin valoare
-pop-> sterge prin pozitie
-del-> sterge prin pozitie, putand sterge si o bucata

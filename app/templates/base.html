@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+    <head>
+        {% if title %}
+            <title>{{ title }} - Taskblog</title>
+        {% else %}
+            <title>Welcome to task blog!</title>
+        {% endif %}
+    </head>
+    <body>
+        {% block content %}{% endblock %}
+        <hr>
+        <div>
+            <a href = "{{ url_for('index') }}">Home</a><br>
+            <a href = "{{ url_for('login') }}">Login</a><br>
+            <a href = "{{ url_for('add') }}">Add Task</a><br>
+            <a href = "{{ url_for('list_todo') }}">Done Tasks</a><br>
+            <a href = "{{ url_for('list_in_progress') }}">In Progress Tasks</a><br>
+            <a href = "{{ url_for('list_done') }}">Done tasks</a><br>
+        </div>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+    </body>
+</html>
