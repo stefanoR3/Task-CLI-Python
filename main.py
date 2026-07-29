@@ -72,13 +72,6 @@ def list_in_progress():
                 print(f"id: {t.id}, description: {t.description}, status: {t.status}")
         return tasks
     
-try:
-    with open("json_file.json","r"):
-        pass
-except FileNotFoundError:
-    with open("json_file.json","w") as f:
-        json.dump([],f)
-
 if __name__ == "__main__":
     statemant = sys.argv[1]
     if(statemant=="list" and len(sys.argv)==2):
