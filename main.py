@@ -1,123 +1,77 @@
 import sys
 import json
+from app import app, models, db
+import sqlalchemy as sa
 
-def add_task(des):
-    tasks = []
-    with open("json_file.json", "r") as f:
-        tasks = json.load(f)
-    if ceck_existance(des) != len(tasks):
-        print("the task already exists!")
-        return
-    new_id = 0
-    if len(tasks)>0:
-        new_id = tasks[-1]["id"]+1
-    new_task = {"id":new_id, "description":des, "status": "to do"}
-    tasks.append(new_task)
-    with open("json_file.json","w") as f:
-        json.dump(tasks,f,indent=2)
-    print("task added")
+def add_task (des):
+    with app.app_context():
+        db.session.add(models.Tasks(description=des, status='to do'))
+        db.session.commit()
 
 def delete_task(id):
-    tasks = []
-    id = int(id)
-    with open("json_file.json","r") as f:
-        tasks = json.load(f)
-    if len(tasks) < 1:
-        print("the task doesn't exist!")
-        return
-    else:
-        for task in tasks:
-            if task["id"]==id:
-                tasks.remove(task)
-                print(f"task with id: {id} deleted!")
-                break
-        for task in tasks[id:]:
-            task["id"] -= 1
-        with open("json_file.json","w") as f:
-            json.dump(tasks,f,indent=2)
+    with app.app_context():
+        query = sa.Delete(models.Tasks).where(models.Tasks.id==id)
+        db.session.execute(query)
+        db.session.commit()
+
+#select()-> returns a result iterator
+#all()-> convert into plain list
 
 def list_tasks():
-    with open("json_file.json","r") as f:
-        tasks = json.load(f)
-        for task in tasks:
-            print(task)
+    with app.app_context():
+        query = sa.select(models.Tasks)
+        tasks = db.session.scalars(query).all()
+        if __name__ == "__main__":
+            for t in tasks:
+                print(f"id: {t.id}, description: {t.description}, status: {t.status}")
+        return tasks
 
 def update_task(id, des):
-    id = int(id)
-    with open("json_file.json","r") as f:
-        tasks = json.load(f)
-    #range automatically exclude the last element
-    for i in range(0,len(tasks)):
-        if tasks[i]["id"] == id:
-            tasks[i]["description"] = des
-            with open("json_file.json","w") as f:
-                json.dump(tasks,f,indent=2)
-            print("task updated!")
-            return
-    print("task not found!")
+    with app.app_context():
+        query = sa.Update(models.Tasks).where(models.Tasks.id==id).values(description=des)
+        db.session.execute(query)
+        db.session.commit()
 
 def mark_in_progress(id):
-    id = int(id)
-    with open("json_file.json","r") as f:
-        tasks = json.load(f)
-    if(id<len(tasks)):
-        for i in range(0, len(tasks)):
-            if tasks[i]["id"]==id:
-                tasks[i]["id"]=="in progress"
-                with open("json_file.json","w") as f:
-                    json.dump(tasks,f,indent=2)
-                print("status changed!")
+    with app.app_context():
+        query = sa.Update(models.Tasks).where(models.Tasks.id==id).values(status='in progress')
+        db.session.execute(query)
+        db.session.commit()
 
 def mark_done(id):
-    id = int(id)
-    with open("json_file.json","r") as f:
-        tasks = json.load(f)
-    if(id<len(tasks)):
-        for i in range(0, len(tasks)):
-            if tasks[i]["id"]==id:
-                tasks[i]["id"]=="done"
-                with open("json_file.json","w") as f:
-                    json.dump(tasks,f,indent=2)
-                print("status changed!")
+    with app.app_context():
+        query = sa.Update(models.Tasks).where(models.Tasks.id==id).values(status='done')
+        db.session.execute(query)
+        db.session.commit()
 
 def list_done():
-    with open("json_file.json","r") as f:
-        tasks = json.load(f)
-    done = [task for task in tasks if task["status"]=="done"]
-    if __name__ == "__main__":
-        print(done)
-    else:
-        return done
+    with app.app_context():
+        query = sa.Select(models.Tasks).where(models.Tasks.status=='done')
+        tasks = db.session.scalars(query).all()
+        if __name__ == "__main__":
+            for t in tasks:
+                print(f"id: {t.id}, description: {t.description}, status: {t.status}")
+        return tasks
 
 def list_todo():
-    with open("json_file.json","r") as f:
-        tasks = json.load(f)
-    todo = [task for task in tasks if task["status"]=="to do"]
-    if __name__ == "__main__":
-        print (todo)
-    else:
-        return todo
-    
+    with app.app_context():
+        query = sa.Select(models.Tasks).where(models.Tasks.status=='to do')
+        tasks = db.session.scalars(query).all()
+        if __name__ == "__main__":
+            for t in tasks:
+                print(f"id: {t.id}, description: {t.description}, status: {t.status}")
+        return tasks
+
     
 def list_in_progress():
-    with open("json_file.json","r") as f:
-        tasks = json.load(f)
-    in_progress = [task for task in tasks if task["status"]=="in progress"]
-    if __name__ == "__main__":
-        print(in_progress)
-    else:
-        return in_progress
+    with app.app_context():
+        query = sa.Select(models.Tasks).where(models.Tasks.status=='in progress')
+        tasks = db.session.scalars(query).all()
+        if __name__ == "__main__":
+            for t in tasks:
+                print(f"id: {t.id}, description: {t.description}, status: {t.status}")
+        return tasks
     
-    
-def ceck_existance(des):
-    tasks = []
-    with open("json_file.json","r") as f:
-        tasks = json.load(f)
-    for index, task in enumerate(tasks):
-        if task["description"]==des:
-            return index
-    return len(tasks)
-
 try:
     with open("json_file.json","r"):
         pass

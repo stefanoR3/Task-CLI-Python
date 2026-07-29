@@ -8,7 +8,7 @@ class LoginForm(FlaskForm):
     remember_me = BooleanField('Remember Me')
     submit = SubmitField('Submit')
 
-class AddForm(FlaskForm):
+class AddDeleteForm(FlaskForm):
     task = StringField('Task', validators=[DataRequired()])
     submit = SubmitField('submit')
 
